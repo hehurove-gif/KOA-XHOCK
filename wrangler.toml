@@ -3,12 +3,20 @@
 name = "koa-xhock"
 main = "worker/index.js"
 compatibility_date = "2025-01-01"
+workers_dev = true
+
+# PARA CONECTAR koa-hub.com/Xhock: descomenta este bloque (debe quedar antes de la primera sección [..]),
+# haz commit y push. Este Worker debe estar en la misma cuenta de Cloudflare que la zona koa-hub.com.
+# routes = [
+#   { pattern = "koa-hub.com/Xhock*", zone_name = "koa-hub.com" },
+#   { pattern = "koa-hub.com/xhock*", zone_name = "koa-hub.com" }
+# ]
 
 # Sitio estático (Eleventy) + API en el mismo Worker. Solo /api/* pasa primero por el código.
 [assets]
 directory = "_site"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/_v/*", "/", "/index.html", "/tickets", "/tickets.html"]
+run_worker_first = ["/api/*", "/_v/*", "/", "/index.html", "/tickets", "/tickets.html", "/Xhock", "/Xhock/*", "/xhock", "/xhock/*", "/XHock", "/XHock/*", "/XHOCK", "/XHOCK/*"]
 
 # Base de datos de registros (D1). Está COMENTADA a propósito: con un database_id falso, el despliegue en
 # Cloudflare falla ("Invalid database UUID"). Cuando exista la base real:

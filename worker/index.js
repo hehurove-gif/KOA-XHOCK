@@ -53,18 +53,43 @@ export async function serveStatePage(request, env) {
 
 const notFound = () => new Response('Not found', { status: 404 });
 
+// El sitio también se sirve en koa-hub.com/Xhock/ (acepta cualquier combinación de mayúsculas).
+const MOUNT = /^\/xhock(?=\/|$)/i;
+
+async function route(request, env, ctx) {
+  const { pathname } = new URL(request.url);
+  if (pathname.startsWith(VARIANT_PREFIX)) return notFound(); // las variantes solo se sirven internamente
+
+  const response = await handleApi(request, env, ctx);
+  if (response) return response;
+  if (pathname.startsWith('/api/')) {
+    return new Response(JSON.stringify({ error: 'Not found.' }), { status: 404, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  }
+  const page = await serveStatePage(request, env);
+  if (page) return page;
+  return env.ASSETS.fetch(request);
+}
+
 export default {
   async fetch(request, env, ctx) {
-    const { pathname } = new URL(request.url);
-    if (pathname.startsWith(VARIANT_PREFIX)) return notFound(); // las variantes solo se sirven internamente
+    const url = new URL(request.url);
+    const prefix = MOUNT.exec(url.pathname)?.[0];
+    if (!prefix) return route(request, env, ctx);
 
-    const response = await handleApi(request, env, ctx);
-    if (response) return response;
-    if (pathname.startsWith('/api/')) {
-      return new Response(JSON.stringify({ error: 'Not found.' }), { status: 404, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    // /Xhock (sin diagonal) -> /Xhock/ para que las rutas relativas resuelvan dentro de la carpeta.
+    if (url.pathname === prefix) {
+      url.pathname = '/Xhock/';
+      return Response.redirect(url.toString(), 301);
     }
-    const page = await serveStatePage(request, env);
-    if (page) return page;
-    return env.ASSETS.fetch(request);
+
+    url.pathname = url.pathname.slice(prefix.length);
+    const response = await route(new Request(url, request), env, ctx);
+
+    // Las redirecciones internas (p. ej. /tickets.html -> /tickets) deben conservar el prefijo.
+    const location = response.headers.get('Location');
+    if (!location || !location.startsWith('/') || location.startsWith('//')) return response;
+    const headers = new Headers(response.headers);
+    headers.set('Location', prefix + location);
+    return new Response(response.body, { status: response.status, headers });
   }
 };

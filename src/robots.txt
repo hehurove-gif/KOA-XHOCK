@@ -1,11 +1,11 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /tickets/api/
+Disallow: /Xhock/api/
 Disallow: /admin/
-Disallow: /tickets/admin/
+Disallow: /Xhock/admin/
 
 # Deploy this file at the web root (https://koa-hub.com/robots.txt).
-# If the tickets page keeps its own copy, also publish it at
-# https://koa-hub.com/tickets/robots.txt for completeness.
-Sitemap: https://koa-hub.com/tickets/sitemap.xml
+# If the XHOCK site keeps its own copy, also publish it at
+# https://koa-hub.com/Xhock/robots.txt for completeness.
+Sitemap: https://koa-hub.com/Xhock/sitemap.xml

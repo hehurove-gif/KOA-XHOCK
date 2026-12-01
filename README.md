@@ -1,5 +1,9 @@
 # KOA · XHOCK — QA y sitio corregido (octubre 2026)
 
+## Conectar koa-hub.com/Xhock
+
+El código ya atiende `/Xhock/`. Para conectarlo, descomenta `routes` en `wrangler.toml`, haz commit y push. La URL pública configurada es `https://koa-hub.com/Xhock/`; si existe la variable `PUBLIC_BASE_URL` en el panel, debe tener ese mismo valor. Antes de abrir la venta, completa la base D1 y Stripe (`02-despliegue/CHECKOUT_STRIPE_D1.md`). La carpeta `workers/tickets-proxy/` era para `/tickets` y no se usa con esta ruta.
+
 Este paquete contiene la auditoría de `https://koa-hub.com/tickets/`, el sitio
 corregido listo para desplegar, la evidencia de las pruebas y la guía de
 despliegue.
