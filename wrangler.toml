@@ -5,12 +5,11 @@ main = "worker/index.js"
 compatibility_date = "2025-01-01"
 workers_dev = true
 
-# PARA CONECTAR koa-hub.com/Xhock: descomenta este bloque (debe quedar antes de la primera sección [..]),
-# haz commit y push. Este Worker debe estar en la misma cuenta de Cloudflare que la zona koa-hub.com.
-# routes = [
-#   { pattern = "koa-hub.com/Xhock*", zone_name = "koa-hub.com" },
-#   { pattern = "koa-hub.com/xhock*", zone_name = "koa-hub.com" }
-# ]
+# Rutas de koa-hub.com/Xhock (el Worker y la zona koa-hub.com están en la misma cuenta de Cloudflare).
+routes = [
+  { pattern = "koa-hub.com/Xhock*", zone_name = "koa-hub.com" },
+  { pattern = "koa-hub.com/xhock*", zone_name = "koa-hub.com" }
+]
 
 # Sitio estático (Eleventy) + API en el mismo Worker. Solo /api/* pasa primero por el código.
 [assets]
