@@ -215,7 +215,7 @@
     if (reduceMotion) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const colors = ['rgba(235,226,102,.62)', 'rgba(255,127,25,.42)', 'rgba(226,6,19,.34)', 'rgba(255,255,255,.24)'];
+    const colors = ['rgba(182,232,90,.62)', 'rgba(224,86,139,.42)', 'rgba(63,184,208,.34)', 'rgba(255,255,255,.24)'];
     const state = { particles: [], width: 0, height: 0, dpr: Math.min(window.devicePixelRatio || 1, 1.5) };
     let running = false;
     let frame = 0;
@@ -263,7 +263,7 @@
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(235,226,102,${0.07 * (1 - dist / 110)})`;
+          ctx.strokeStyle = `rgba(182,232,90,${0.07 * (1 - dist / 110)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }

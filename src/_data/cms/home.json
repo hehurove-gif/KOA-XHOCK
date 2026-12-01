@@ -28,31 +28,31 @@
     "titleLines": [{ "text": "Join the International" }, { "text": "XHOCK Experience.", "accent": true }],
     "cardLabel": "Player Tickets",
     "cardText": "Register solo. We'll place you on an international team so you can compete alongside players from different nationalities in one unforgettable tournament.",
-    "bullets": ["Round Robin tournament format", "Individual player registration", "XHOCK assigns you a team to compete", "Day of the Dead themed experience", "Happi Arena Cancun"],
+    "bullets": ["Round Robin tournament format", "Individual player registration", "XHOCK assigns you a team to compete", "Springtime hockey in the Caribbean", "Happi Arena Cancun"],
     "buttonLabel": "Buy Player Ticket"
   },
   "context": {
     "eyebrow": "Use Case",
     "titleLines": [{ "text": "Experience" }, { "text": "XHOCK.", "accent": true }],
     "quote": "Watch exciting games featuring teams from Canada, the United States and Mexico.",
-    "text": "Imagine four days where hockey brings together players, families and fans from different countries in one incredible destination. The tournament takes place during **Día de Muertos** season, giving you the chance to experience hockey and one of Mexico's most iconic, colorful celebrations in one trip. XHOCK brings you closer to a Mexican tradition known around the world—on and off the ice.",
+    "text": "Imagine four days where hockey brings together players, families and fans from different countries in one incredible destination. The tournament takes place during **springtime in Cancun**, giving you the chance to enjoy hockey and the Caribbean sun in one trip. XHOCK brings fresh energy and new friendships to the season—on and off the ice.",
     "points": [
       "Watch exciting games featuring teams from **Canada, the United States and Mexico**.",
       "Become part of an **international hockey community** that shares the same passion for the sport.",
-      "Experience hockey alongside **one of Mexico's most iconic celebrations** during Día de Muertos season."
+      "Experience hockey alongside **sunshine, sea breeze and spring energy** in Cancun."
     ],
     "link": "Join the challenge. Live the experience beyond the game."
   },
   "value": {
     "eyebrow": "Value Prop",
     "titleLines": [{ "text": "More Than a Tournament." }, { "text": "An International Experience.", "accent": true }],
-    "text": "XHOCK combines competitive hockey, travel and community in one of Mexico's premier destinations. From {datesThrough}, live the tournament alongside **Día de Muertos** and experience hockey with one of Mexico's most iconic celebrations in the same trip.",
+    "text": "XHOCK combines competitive hockey, travel and community in one of Mexico's premier destinations. From {datesThrough}, live the tournament in **springtime** and experience hockey with the Caribbean sun, sea and good vibes in the same trip.",
     "steps": [
       { "title": "International Competition", "text": "Teams and players from Canada, the United States and Mexico competing together in one tournament." },
       { "title": "Discover Cancun", "text": "Take advantage of exclusive hotel offers specially arranged for international visitors." },
       { "title": "Register Solo", "text": "Sign up as an individual player and XHOCK will place you on an international team." },
       { "title": "Hockey Community", "text": "Players, families, coaches and fans united by their passion for the game." },
-      { "title": "Beyond the Game", "text": "Join the challenge and experience hockey alongside one of Mexico's most iconic celebrations." }
+      { "title": "Beyond the Game", "text": "Join the challenge and enjoy hockey, sunshine and the Caribbean spring." }
     ],
     "overlayText": "More than hockey"
   },

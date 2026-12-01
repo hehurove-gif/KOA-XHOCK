@@ -80,12 +80,12 @@
     css.id = 'koa-consent-css';
     css.textContent =
       '.koa-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;' +
-      'background:#11110f;color:#fff;border:1px solid #ebe266;border-radius:12px;padding:16px;font:14px/1.5 system-ui,sans-serif;' +
+      'background:#0d1c14;color:#fff;border:1px solid #b6e85a;border-radius:12px;padding:16px;font:14px/1.5 system-ui,sans-serif;' +
       'box-shadow:0 8px 32px rgba(0,0,0,.4)}' +
-      '.koa-consent p{margin:0 0 12px}.koa-consent a{color:#ebe266}' +
+      '.koa-consent p{margin:0 0 12px}.koa-consent a{color:#b6e85a}' +
       '.koa-consent__row{display:flex;gap:8px;flex-wrap:wrap}' +
-      '.koa-consent button{flex:1 1 140px;min-height:44px;border-radius:8px;border:2px solid #ebe266;font:600 14px system-ui,sans-serif;cursor:pointer}' +
-      '.koa-consent__yes{background:#ebe266;color:#050505}.koa-consent__no{background:transparent;color:#ebe266}' +
+      '.koa-consent button{flex:1 1 140px;min-height:44px;border-radius:8px;border:2px solid #b6e85a;font:600 14px system-ui,sans-serif;cursor:pointer}' +
+      '.koa-consent__yes{background:#b6e85a;color:#06120d}.koa-consent__no{background:transparent;color:#b6e85a}' +
       '.koa-consent button:focus-visible{outline:3px solid #fff;outline-offset:2px}';
     document.head.appendChild(css);
   }

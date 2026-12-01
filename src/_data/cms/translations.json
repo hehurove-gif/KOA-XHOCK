@@ -181,8 +181,8 @@
       "es": "Fechas"
     },
     {
-      "en": "Day of the Dead themed experience",
-      "es": "Experiencia temática de Día de Muertos"
+      "en": "Springtime hockey in the Caribbean",
+      "es": "Hockey primaveral en el Caribe"
     },
     {
       "en": "Developed by Hetor",
@@ -197,8 +197,8 @@
       "es": "¿Necesito un equipo para registrarme?"
     },
     {
-      "en": "Día de Muertos",
-      "es": "Día de Muertos"
+      "en": "springtime in Cancun",
+      "es": "primavera en Cancún"
     },
     {
       "en": "Email address",
@@ -302,7 +302,7 @@
     },
     {
       "en": "Imagine four days where hockey brings together players, families and fans from different countries in one incredible destination. The tournament takes place during",
-      "es": "Imagina cuatro días en los que el hockey une a jugadores, familias y aficionados de distintos países en un destino increíble. El torneo se celebra durante el"
+      "es": "Imagina cuatro días en los que el hockey une a jugadores, familias y aficionados de distintos países en un destino increíble. El torneo se celebra en plena"
     },
     {
       "en": "Individual player registration",
@@ -357,8 +357,8 @@
       "es": "Únete a la"
     },
     {
-      "en": "Join the challenge and experience hockey alongside one of Mexico's most iconic celebrations.",
-      "es": "Acepta el reto y vive el hockey junto a una de las celebraciones más icónicas de México."
+      "en": "Join the challenge and enjoy hockey, sunshine and the Caribbean spring.",
+      "es": "Acepta el reto y disfruta el hockey, el sol y la primavera del Caribe."
     },
     {
       "en": "Join the challenge. Live the experience beyond the game.",
@@ -837,8 +837,8 @@
       "es": "XHOCK by KOA — Torneo internacional de hockey en Cancún"
     },
     {
-      "en": "XHOCK combines competitive hockey, travel and community in one of Mexico's premier destinations. From {d1}, live the tournament alongside",
-      "es": "XHOCK combina hockey competitivo, viaje y comunidad en uno de los mejores destinos de México. Del {d1}, vive el torneo junto a"
+      "en": "XHOCK combines competitive hockey, travel and community in one of Mexico's premier destinations. From {d1}, live the tournament in",
+      "es": "XHOCK combina hockey competitivo, viaje y comunidad en uno de los mejores destinos de México. Del {d1}, vive el torneo en"
     },
     {
       "en": "XHOCK highlights",
@@ -901,8 +901,8 @@
       "es": "Tu lugar en el"
     },
     {
-      "en": "and experience hockey with one of Mexico's most iconic celebrations in the same trip.",
-      "es": "y vive el hockey con una de las celebraciones más icónicas de México en el mismo viaje."
+      "en": "and experience hockey with the Caribbean sun, sea and good vibes in the same trip.",
+      "es": "y vive el hockey con el sol, el mar y la buena vibra del Caribe en el mismo viaje."
     },
     {
       "en": "and the",
@@ -913,8 +913,8 @@
       "es": "días"
     },
     {
-      "en": "during Día de Muertos season.",
-      "es": "durante la temporada de Día de Muertos."
+      "en": "in Cancun.",
+      "es": "en Cancún."
     },
     {
       "en": "e.g. {n1}",
@@ -945,16 +945,16 @@
       "es": "comunidad internacional de hockey"
     },
     {
-      "en": "one of Mexico's most iconic celebrations",
-      "es": "una de las celebraciones más icónicas de México"
+      "en": "sunshine, sea breeze and spring energy",
+      "es": "sol, brisa de mar y energía primaveral"
     },
     {
       "en": "per player",
       "es": "por jugador"
     },
     {
-      "en": "season, giving you the chance to experience hockey and one of Mexico's most iconic, colorful celebrations in one trip. XHOCK brings you closer to a Mexican tradition known around the world—on and off the ice.",
-      "es": ", lo que te da la oportunidad de vivir el hockey y una de las celebraciones más icónicas y coloridas de México en un solo viaje. XHOCK te acerca a una tradición mexicana conocida en todo el mundo, dentro y fuera del hielo."
+      "en": ", giving you the chance to enjoy hockey and the Caribbean sun in one trip. XHOCK brings fresh energy and new friendships to the season—on and off the ice.",
+      "es": ", lo que te da la oportunidad de disfrutar el hockey y el sol del Caribe en un solo viaje. XHOCK trae energía fresca y nuevas amistades a la temporada, dentro y fuera del hielo."
     },
     {
       "en": "starts here.",
@@ -1851,6 +1851,10 @@
     {
       "en": "— these terms are intended to be governed by the laws of the United Mexican States and the courts of Quintana Roo, Mexico, without prejudice to mandatory consumer protections in the buyer's country of residence.",
       "es": "— se pretende que estos términos se rijan por las leyes de los Estados Unidos Mexicanos y los tribunales de Quintana Roo, México, sin perjuicio de las protecciones obligatorias al consumidor del país de residencia del comprador."
+    },
+    {
+      "en": "springtime",
+      "es": "primavera"
     }
   ]
 }
