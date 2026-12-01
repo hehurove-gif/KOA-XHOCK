@@ -1891,3 +1891,70 @@ html[data-lang="es"]:not(.i18n-ready) body{opacity:0}
 .nav .lang-toggle{justify-self:end}
 .ticket-header__inner .lang-toggle,.legal-header .lang-toggle{margin-left:12px}
 .lang-toggle--float{position:fixed;top:14px;right:14px;z-index:9999}
+
+
+/* ---------- Fase 2 · Animaciones de primavera (simples, CSS puro) ----------
+   Mismo espíritu que koa-hub: entrada alternada por lado, un brillo lento en
+   las palabras de acento y pétalos que caen en el hero. Todo se apaga con
+   prefers-reduced-motion. */
+
+/* Entrada alternada: las tarjetas de una misma fila llegan una por cada lado. */
+.js .fade-up:not(.is-visible),
+.js .reveal:not(.is-visible){
+  transform:translate3d(calc(var(--enter-dir,0) * 28px),24px,0);
+}
+
+/* Enlaces del menú: línea que crece desde el centro. */
+.nav__links a{position:relative}
+.nav__links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;
+  background:var(--color-primary);transform:scaleX(0);transition:transform .35s var(--spring);
+}
+.nav__links a:hover::after,.nav__links a:focus-visible::after{transform:scaleX(1)}
+
+/* Pétalos en el hero. */
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.petals span{
+  position:absolute;top:-8vh;left:var(--x,50%);
+  width:var(--s,14px);height:calc(var(--s,14px) * 1.35);
+  border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,var(--c1,#ffc4dc),var(--c2,#ff8fba));
+  opacity:0;will-change:transform,opacity;
+  animation:petal-fall var(--d,18s) linear var(--delay,0s) infinite;
+}
+.petals span:nth-child(1){--x:6%;--s:12px;--d:19s;--delay:-2s;--sway:46px}
+.petals span:nth-child(2){--x:17%;--s:16px;--d:23s;--delay:-11s;--sway:-38px;--c1:#e6ffb0;--c2:#b6e85a}
+.petals span:nth-child(3){--x:29%;--s:10px;--d:17s;--delay:-6s;--sway:52px}
+.petals span:nth-child(4){--x:41%;--s:14px;--d:21s;--delay:-14s;--sway:-44px}
+.petals span:nth-child(5){--x:53%;--s:11px;--d:25s;--delay:-3s;--sway:40px;--c1:#e6ffb0;--c2:#b6e85a}
+.petals span:nth-child(6){--x:65%;--s:15px;--d:20s;--delay:-9s;--sway:-50px}
+.petals span:nth-child(7){--x:77%;--s:12px;--d:24s;--delay:-17s;--sway:42px}
+.petals span:nth-child(8){--x:88%;--s:17px;--d:22s;--delay:-5s;--sway:-36px;--c1:#e6ffb0;--c2:#b6e85a}
+.petals span:nth-child(9){--x:95%;--s:10px;--d:18s;--delay:-12s;--sway:34px}
+@keyframes petal-fall{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  8%{opacity:.8}
+  50%{transform:translate3d(var(--sway,40px),52vh,0) rotate(190deg)}
+  92%{opacity:.65}
+  100%{transform:translate3d(calc(var(--sway,40px) * -1),112vh,0) rotate(380deg);opacity:0}
+}
+@media (max-width:780px){.petals span:nth-child(n+6){display:none}}
+
+/* Brillo lento en las palabras de acento sobre fondo oscuro. */
+@media (prefers-reduced-motion:no-preference){
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    .section-dark .line--accent{
+      background-image:linear-gradient(100deg,var(--color-primary) 0%,var(--color-primary) 38%,#eaffbd 50%,var(--color-primary) 62%,var(--color-primary) 100%);
+      background-size:240% 100%;
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:transparent;
+      animation:accent-shimmer 7s ease-in-out infinite;
+    }
+  }
+}
+@keyframes accent-shimmer{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+
+@media (prefers-reduced-motion:reduce){
+  .petals{display:none}
+  .nav__links a::after{transition:none}
+}

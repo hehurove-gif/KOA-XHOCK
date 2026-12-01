@@ -7,6 +7,7 @@ Se ejecuta por fases. Al terminar una fase nueva se re-ejecutan **todas** las an
 ```bash
 npm install
 npm test                                  # unitarias + spring-theme (Fase 1) + animations (Fase 2)
+CHROME_PATH=/usr/bin/google-chrome npm run test:animations   # Fase 2 en navegador
 CHROME_PATH=/usr/bin/google-chrome npm run test:i18n         # traducciones y selector EN/ES
 CHROME_PATH=/usr/bin/google-chrome npm run test:validation   # formulario real vs. servidor
 ```
@@ -28,4 +29,17 @@ CHROME_PATH=/usr/bin/google-chrome npm run test:validation   # formulario real v
 
 ## Fase 2 · Animaciones (`functions/test/animations.test.js`)
 
-Se agregan abajo al ejecutar la Fase 2.
+| ID | Qué comprueba | Cómo |
+|----|---------------|------|
+| T2.1 | El hero tiene 9 pétalos con `aria-hidden` | Automática |
+| T2.2 | Existen los `@keyframes` y cada pétalo define posición/tamaño/duración | Automática |
+| T2.3 | Los pétalos no capturan clics (`pointer-events:none`) ni tapan el contenido | Automática |
+| T2.4 | `prefers-reduced-motion` apaga pétalos y brillo | Automática |
+| T2.5 | La entrada alternada solo se activa sin movimiento reducido y con hermanos | Automática |
+| T2.6 | Sin JavaScript el contenido sigue visible | Automática |
+| T2.7 | En navegador: pétalos y brillo animados, subrayado del menú, entrada alternada, todo visible tras recorrer la página | `npm run test:animations` |
+| T2.8 | Sin desplazamiento horizontal a 1280 y 390 px; en móvil solo 5 pétalos | `npm run test:animations` |
+| T2.9 | Con movimiento reducido: sin pétalos, sin brillo, todo visible de inmediato | `npm run test:animations` |
+| T2.10 | Sin errores de JavaScript | `npm run test:animations` |
+
+Para volver a correr todo después de la Fase 2: Fase 1 (T1.x) + Fase 2 (T2.x). `npm test` ya incluye las automáticas de ambas.

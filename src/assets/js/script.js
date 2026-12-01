@@ -87,6 +87,16 @@
   const revealEls = $$('.fade-up, .reveal');
   const counterEls = $$('.counter');
 
+  // Entrada alternada: los hermanos de una misma fila llegan de lados opuestos.
+  if (!reduceMotion) {
+    revealEls.forEach(el => {
+      const parent = el.parentElement;
+      if (!parent || parent.children.length < 2 || el.classList.contains('is-visible')) return;
+      const index = Array.prototype.indexOf.call(parent.children, el);
+      el.style.setProperty('--enter-dir', index % 2 === 0 ? '1' : '-1');
+    });
+  }
+
   function settle(el) {
     el.classList.add('is-visible');
     el.classList.add('is-settled');
