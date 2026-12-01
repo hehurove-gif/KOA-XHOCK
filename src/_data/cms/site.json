@@ -12,8 +12,8 @@
   "gtmId": "GTM-PPGNTDHR",
   "metaPixelId": "1026403033730229",
   "checkoutEndpoint": "api/checkout",
-  "developerName": "Hetor",
-  "developerUrl": "https://hetor.hehurove.workers.dev/es",
+  "developerName": "hetor.dev",
+  "developerUrl": "https://hetor.dev",
   "analyticsConsent": "banner",
   "turnstileSiteKey": ""
 }
