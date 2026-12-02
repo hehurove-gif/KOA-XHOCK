@@ -1958,3 +1958,48 @@ html[data-lang="es"]:not(.i18n-ready) body{opacity:0}
   .petals{display:none}
   .nav__links a::after{transition:none}
 }
+
+/* ---------- Fase 3 · Esqueletos de carga ----------
+   Solo para contenido realmente asíncrono (bloques de jugador, fotos, admin, traducción).
+   Nunca ocultan el contenido real: las fotos se pintan encima del esqueleto y los bloques
+   se sustituyen sin cambiar de altura. El brillo usa transform (sin repintar el layout). */
+:root{--skel-base:rgba(182,232,90,.10);--skel-shine:rgba(255,255,255,.16)}
+.js-only{display:none}
+html.js .js-only{display:block}
+.skel{position:relative;display:block;overflow:hidden;border-radius:10px;background:var(--skel-base)}
+.skel::after,.skel-img-shine{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(100deg,transparent 20%,var(--skel-shine) 50%,transparent 80%)}
+.skel--legend{width:84px;height:12px;margin:0 0 20px 7px}
+.skel--field{height:50px;flex:1 1 0;min-width:0}
+.skel--line{height:14px;margin:0 0 12px;width:100%}
+.skel--line:last-child{width:62%}
+.skel--card{height:68px;border-radius:10px}
+.skel--row{height:34px;margin:0 0 6px;border-radius:6px}
+.skel-player{padding:14px 14px 4px;border:1px solid rgba(182,232,90,.2);border-radius:16px;background:rgba(182,232,90,.045)}
+.skel-player__row{display:flex;gap:12px;margin-bottom:16px}
+.skel-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.skel-cards,.skel-rows,.skel-lines{width:100%}
+/* Fotos: el esqueleto es el fondo de la propia <img>; al decodificarse la foto lo tapa. */
+img[data-skel-img]:not(.is-loaded){background:linear-gradient(100deg,var(--skel-base) 30%,var(--skel-shine) 50%,var(--skel-base) 70%) 100% 0/300% 100%}
+/* Traducción al español en curso (descarga del diccionario): velo ligero, el texto sigue legible. */
+html.i18n-loading main{position:relative;overflow:clip}
+html.i18n-loading main::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-100%);
+  background:linear-gradient(100deg,transparent 30%,rgba(182,232,90,.10) 50%,transparent 70%)}
+/* Envío del formulario: el botón muestra el brillo mientras se contacta al proveedor de pago. */
+button.is-submitting{position:relative;overflow:hidden}
+button.is-submitting::after{content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-100%);
+  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%)}
+/* Estado de error de un bloque asíncrono */
+.skel-error{padding:12px 14px;border-radius:14px;border:1px solid rgba(226,6,19,.36);background:rgba(226,6,19,.14);color:#ffd9d5;font-size:.86rem}
+@media (prefers-reduced-motion:no-preference){
+  .skel::after{animation:skel-sweep 1.4s var(--ease) infinite}
+  img[data-skel-img]:not(.is-loaded){animation:skel-bg 1.4s linear infinite}
+  html.i18n-loading main::after,button.is-submitting::after{animation:skel-sweep 1.2s var(--ease) infinite}
+}
+@keyframes skel-sweep{to{transform:translateX(100%)}}
+@keyframes skel-bg{to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){
+  .skel::after{animation:none;transform:none;opacity:.5}
+  html.i18n-loading main::after,button.is-submitting::after{display:none}
+  img[data-skel-img]:not(.is-loaded){animation:none}
+}

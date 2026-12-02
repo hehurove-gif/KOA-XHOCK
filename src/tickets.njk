@@ -1,7 +1,7 @@
 ---
 permalink: tickets.html
 ---
-{% from "macros.njk" import titleLines, buyButton %}
+{% from "macros.njk" import titleLines, buyButton, skeleton %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -192,7 +192,7 @@ permalink: tickets.html
                 <div class="tm-section-label">Player Information</div>
                 <p>Complete the information for each player ticket. Player 1 is the ticket buyer.</p>
               </div>
-              <div class="tm-players" id="tmPlayers"></div>
+              <div class="tm-players" id="tmPlayers" aria-busy="true">{{ skeleton("player", 1) }}</div>
             </div>
 
             <input type="hidden" name="ticketType" value="Player Ticket" />

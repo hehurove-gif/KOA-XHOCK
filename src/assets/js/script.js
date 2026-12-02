@@ -475,6 +475,7 @@
     if (!playersContainer) return;
     const drafts = collectPlayerDrafts();
     playersContainer.innerHTML = '';
+    playersContainer.setAttribute('aria-busy', 'false');
     for (let index = 0; index < quantity; index += 1) {
       playersContainer.insertAdjacentHTML('beforeend', playerFieldMarkup(index + 1, index));
       const card = playersContainer.lastElementChild;
@@ -999,6 +1000,7 @@
     if (!submitButton) return;
     submitButton.disabled = state;
     submitButton.setAttribute('aria-busy', String(state));
+    submitButton.classList.toggle('is-submitting', state);
     if (submitLabel) submitLabel.textContent = state ? 'Redirecting to payment…' : 'Continue to Payment';
   }
 
@@ -1107,4 +1109,16 @@
   window.addEventListener('pagehide', () => {
     if (!checkoutStarted) saveDraftNow();
   });
+})();
+
+/* Fase 3 · esqueleto de las fotos: cuando la imagen termina (o falla) se apaga el brillo.
+   Sin JS la foto simplemente se pinta encima del fondo; nada queda oculto. */
+(() => {
+  const done = img => img.classList.add('is-loaded');
+  document.querySelectorAll('img[data-skel-img]').forEach(img => {
+    if (img.complete) done(img);
+    else { img.addEventListener('load', () => done(img), { once: true }); img.addEventListener('error', () => done(img), { once: true }); }
+  });
+  // Seguridad: pase lo que pase, a los 10 s ningún esqueleto de foto sigue animándose.
+  window.setTimeout(() => document.querySelectorAll('img[data-skel-img]:not(.is-loaded)').forEach(done), 10000);
 })();

@@ -17,3 +17,25 @@
 </a>
 {%- endif -%}
 {%- endmacro %}
+
+{# Esqueletos de carga (Fase 3). Siempre aria-hidden; el contenedor que los aloja lleva aria-busy.
+   Tipos: "player" (bloque de jugador del formulario), "cards" (tarjetas de cifras), "rows" (filas de tabla),
+   "lines" (párrafos). Los de tipo player llevan .js-only: sin JavaScript no se pintan. #}
+{% macro skeleton(kind, count) -%}
+{%- set n = count or 1 -%}
+{%- if kind == "player" -%}
+{%- for i in range(0, n) -%}
+<div class="skel-player js-only" aria-hidden="true" data-skeleton>
+  <span class="skel skel--legend"></span>
+  <div class="skel-player__row"><span class="skel skel--field"></span><span class="skel skel--field"></span></div>
+  <div class="skel-player__row"><span class="skel skel--field"></span><span class="skel skel--field"></span></div>
+</div>
+{%- endfor -%}
+{%- elif kind == "cards" -%}
+<div class="skel-cards" aria-hidden="true" data-skeleton>{% for i in range(0, n) %}<span class="skel skel--card"></span>{% endfor %}</div>
+{%- elif kind == "rows" -%}
+<div class="skel-rows" aria-hidden="true" data-skeleton>{% for i in range(0, n) %}<span class="skel skel--row"></span>{% endfor %}</div>
+{%- else -%}
+<div class="skel-lines" aria-hidden="true" data-skeleton>{% for i in range(0, n) %}<span class="skel skel--line"></span>{% endfor %}</div>
+{%- endif -%}
+{%- endmacro %}

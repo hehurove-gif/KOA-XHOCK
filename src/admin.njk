@@ -163,11 +163,35 @@ eleventyExcludeFromCollections: true
         if (data.truncated) errorBox.textContent = 'List truncated at 5000 rows: narrow the filters.';
       }
 
+      // Fase 3: esqueletos con la forma de las tarjetas y la tabla mientras llega la API (límite de 15 s).
+      var LOAD_TIMEOUT_MS = 15000;
+      function skel(cls, n) {
+        var box = el('div', null, cls); box.setAttribute('aria-hidden', 'true'); box.setAttribute('data-skeleton', '');
+        for (var i = 0; i < n; i++) box.appendChild(el('span', null, 'skel ' + (cls === 'skel-cards' ? 'skel--card' : 'skel--row')));
+        return box;
+      }
+      function showSkeleton() {
+        $('adm-cards').textContent = ''; $('adm-break').textContent = '';
+        $('adm-cards').appendChild(skel('skel-cards', 4));
+        var wrap = document.querySelector('.adm__wrap'); wrap.textContent = '';
+        wrap.appendChild(skel('skel-rows', 8));
+        [$('adm-cards'), wrap].forEach(function (n) { n.setAttribute('aria-busy', 'true'); });
+      }
+      function hideSkeleton() {
+        var wrap = document.querySelector('.adm__wrap');
+        if (!wrap.querySelector('table')) { wrap.textContent = ''; wrap.appendChild(TABLE); }
+        $('adm-cards').querySelectorAll('[data-skeleton]').forEach(function (n) { n.remove(); });
+        [$('adm-cards'), wrap].forEach(function (n) { n.setAttribute('aria-busy', 'false'); });
+      }
+      var TABLE = $('adm-table');
       function load() {
         errorBox.textContent = ''; okBox.textContent = '';
-        return fetch(API + query(), { headers: headers(), cache: 'no-store' })
-          .then(function (r) { return r.ok ? r.json().then(function (d) { renderSummary(d.summary); renderTable(d); }) : fail(r); })
-          .catch(function () { errorBox.textContent = 'Network error.'; });
+        var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, LOAD_TIMEOUT_MS);
+        showSkeleton();
+        return fetch(API + query(), { headers: headers(), cache: 'no-store', signal: ctl.signal })
+          .then(function (r) { hideSkeleton(); return r.ok ? r.json().then(function (d) { renderSummary(d.summary); renderTable(d); }) : fail(r); })
+          .catch(function (e) { hideSkeleton(); errorBox.textContent = e && e.name === 'AbortError' ? 'The server took too long to answer. Try Load again.' : 'Network error.'; })
+          .then(function () { clearTimeout(timer); });
       }
 
       $('adm-form').addEventListener('submit', function (e) { e.preventDefault(); load(); });

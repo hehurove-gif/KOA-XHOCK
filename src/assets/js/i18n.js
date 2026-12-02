@@ -112,10 +112,15 @@ const OPTIONS = { childList: true, subtree: true, characterData: true, attribute
 
 async function loadDictionary() {
   if (dict) return dict;
+  // Fase 3: velo de carga mientras llega el diccionario; con tiempo límite y sin ocultar el texto.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  root.classList.add('i18n-loading');
   try {
-    const res = await fetch('assets/i18n-es.json', { credentials: 'same-origin' });
+    const res = await fetch('assets/i18n-es.json', { credentials: 'same-origin', signal: controller.signal });
     dict = buildDictionary((await res.json()).es);
   } catch { dict = new Map(); }
+  finally { clearTimeout(timer); root.classList.remove('i18n-loading'); }
   return dict;
 }
 
