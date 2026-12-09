@@ -15,6 +15,7 @@ permalink: success.html
   <link rel="preload" href="assets/fonts/Orbitron-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/Manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/koa-shared/koa-footer.css" />
 </head>
 <body class="ticket-page">
 {% include "noscript-analytics.njk" %}
@@ -44,15 +45,11 @@ permalink: success.html
     </div>
   </main>
 
-  <footer class="ticket-footer">
-    <div class="container ticket-footer__inner">
-      <span>© KOA. All rights reserved. · {% include "developed-by.njk" %}</span>
-      <nav aria-label="Footer">
-        <a href="index.html">XHOCK home</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="privacy.html">Privacy Policy</a>
-      </nav>
+  <footer class="koa-footer" data-koa-footer data-current="sports">
+    <div class="koa-footer__inner">
+      <p><a href="https://koa-hub.com/">KOA HUB</a> · <a href="https://koa-hub.com/esports/">KOA eSPORTS</a> · <a href="https://koa-hub.com/Xhock/">KOA XHOCK</a> · <a href="https://koa-hub.com/wellness/">KOA WELLNESS</a></p>
     </div>
+    <nav data-koa-legal aria-label="Legal"><a href="index.html">XHOCK home</a><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></nav>
   </footer>
 {% include "scripts.njk" %}
 </body>

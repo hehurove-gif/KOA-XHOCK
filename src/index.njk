@@ -21,6 +21,7 @@ permalink: index.html
   <link rel="preload" href="assets/fonts/Manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="assets/img/hockey-hero-800.webp" imagesrcset="assets/img/hockey-hero-480.webp 480w, assets/img/hockey-hero-800.webp 800w, assets/img/hockey-hero-1200.webp 1200w" imagesizes="(max-width: 780px) 92vw, 45vw" fetchpriority="high" />
   <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/koa-shared/koa-footer.css" />
 
 {% include "jsonld-event.njk" %}
   <!-- Analytics (GTM + Meta Pixel): analytics.js, loaded after interaction. -->
@@ -396,51 +397,11 @@ permalink: index.html
     </section>
   </main>
 
-  <footer class="footer section-dark">
-    <canvas class="particle-canvas particle-canvas--footer" data-particles="footer" aria-hidden="true"></canvas>
-    <div class="container footer__grid">
-      <div>
-        <a class="footer__brand" href="#top" aria-label="KOA home">
-          <img src="assets/logos/Logo-negativo.png" alt="KOA" width="156" height="58" />
-        </a>
-        <p>{{ site.footerAbout | fill }}</p>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <a href="https://wa.me/{{ site.whatsappNumber }}?text=Hi%20KOA%2C%20I%27d%20like%20more%20information%20about%20XHOCK" target="_blank" rel="noreferrer">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.5-4.5A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M8.5 9.5c0 4 2.5 6 5.5 6.5"/></svg>
-          WhatsApp
-        </a>
-        <a href="{{ site.instagramUrl }}" target="_blank" rel="noreferrer">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-          Instagram
-        </a>
-        <a href="{{ site.mapsUrl }}" target="_blank" rel="noreferrer">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.4"/></svg>
-          {{ event.venue }}
-        </a>
-        {% if event.isOpen %}
-        <a class="footer__link-btn" href="tickets.html">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h13A1.5 1.5 0 0 1 20 8.5v1.75a1.75 1.75 0 0 0 0 3.5v1.75A1.5 1.5 0 0 1 18.5 17h-13A1.5 1.5 0 0 1 4 15.5v-1.75a1.75 1.75 0 0 0 0-3.5z"/><path d="M14.5 7.2v9.6" stroke-dasharray="2.2 2.2"/></svg>
-          Buy Tickets
-        </a>
-        {% endif %}
-      </div>
-      <div>
-        <h3>Legal</h3>
-        <ul class="footer__legal">
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          <li><button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></li>
-        </ul>
-        <p class="legal-copy">{{ site.footerLegal | fill }}</p>
-      </div>
+  <footer class="koa-footer" data-koa-footer data-current="sports">
+    <div class="koa-footer__inner">
+      <p><a href="https://koa-hub.com/">KOA HUB</a> · <a href="https://koa-hub.com/esports/">KOA eSPORTS</a> · <a href="https://koa-hub.com/Xhock/">KOA XHOCK</a> · <a href="https://koa-hub.com/wellness/">KOA WELLNESS</a></p>
     </div>
-    <div class="footer__bottom container">
-      <span>© KOA. All rights reserved.</span>
-      <span>{% include "developed-by.njk" %}</span>
-    </div>
+    <nav data-koa-legal aria-label="Legal"><a href="#faq">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></nav>
   </footer>
 
   <!-- Single WhatsApp entry point: no data is collected here, so visitors are

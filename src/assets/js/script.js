@@ -357,7 +357,7 @@
   const errorBox = $('#tmError');
   const submitButton = ticketForm ? $('button[type="submit"]', ticketForm) : null;
   const submitLabel = submitButton ? $('.tm-submit__label', submitButton) : null;
-  const inertTargets = $$('.nav, main, .footer, .wa-float, .skip-link');
+  const inertTargets = $$('.nav, main, .footer, .koa-footer, .wa-float, .skip-link');
   let lastFocused = null;
   let submitting = false;
   let checkoutStarted = false;
