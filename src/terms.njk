@@ -14,6 +14,7 @@ permalink: terms.html
   <link rel="preload" href="assets/fonts/Manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="stylesheet" href="assets/koa-shared/koa-footer.css" />
+  <link rel="stylesheet" href="assets/koa-shared/koa-scroll.css" />
 </head>
 <body class="legal-page">
   <a class="skip-link" href="#legal-content">Skip to content</a>
@@ -29,7 +30,7 @@ permalink: terms.html
   </header>
 
   <main class="legal-main container" id="legal-content" tabindex="-1">
-    <h1>Terms &amp; Conditions</h1>
+    <h1 data-koa-reveal>Terms &amp; Conditions</h1>
     <p class="legal-meta">XHOCK by KOA · {{ event.venue }} · {{ event.dateLabel }} · Last updated: November 25, 2026</p>
 
     <div class="legal-callout">
@@ -54,7 +55,7 @@ permalink: terms.html
       </ol>
     </nav>
 
-    <h2 id="who">1. Who we are</h2>
+    <h2 id="who" data-koa-reveal>1. Who we are</h2>
     <p>
       XHOCK is organised by KOA Sports ("KOA", "we", "us"), a private, independent organisation focused on
       sports experiences and athlete development. XHOCK is not affiliated with, endorsed by, or represented by
@@ -64,7 +65,7 @@ permalink: terms.html
       Legal entity, registered address and tax identification: <strong>[KOA to confirm]</strong>.
     </p>
 
-    <h2 id="tickets">2. Tickets and what they include</h2>
+    <h2 id="tickets" data-koa-reveal>2. Tickets and what they include</h2>
     <p>
       The product sold on this page is a <strong>Player Ticket</strong> priced at <strong>{{ event.price }} {{ event.currency }}</strong> per
       player. A Player Ticket includes:
@@ -85,7 +86,7 @@ permalink: terms.html
       server must enforce it again.
     </p>
 
-    <h2 id="registration">3. Registration and eligibility</h2>
+    <h2 id="registration" data-koa-reveal>3. Registration and eligibility</h2>
     <p>
       The person completing the purchase must be at least 18 years old and is responsible for the accuracy of
       the contact details and of every player's information (name, age, position and jersey size).
@@ -100,7 +101,7 @@ permalink: terms.html
       not guarantee being placed on the same team.
     </p>
 
-    <h2 id="payment">4. Price, payment and taxes</h2>
+    <h2 id="payment" data-koa-reveal>4. Price, payment and taxes</h2>
     <p>
       Prices are shown in US dollars (USD). Payment is processed by <strong>Stripe</strong> on Stripe-hosted
       checkout pages. KOA does not receive or store full card numbers.
@@ -115,7 +116,7 @@ permalink: terms.html
       address you entered in the form.
     </p>
 
-    <h2 id="changes">5. Changes, cancellation and refunds</h2>
+    <h2 id="changes" data-koa-reveal>5. Changes, cancellation and refunds</h2>
     <p>
       <strong>[KOA to confirm]</strong> — the refund, transfer and cancellation policy must be defined and
       published here before ticket sales are promoted. It should cover at least:
@@ -136,7 +137,7 @@ permalink: terms.html
       reasons. Material changes will be communicated to the email address used at purchase.
     </p>
 
-    <h2 id="conduct">6. Conduct, safety and risk</h2>
+    <h2 id="conduct" data-koa-reveal>6. Conduct, safety and risk</h2>
     <p>
       Ice hockey is a contact sport. By registering, players acknowledge the inherent risk of injury and
       agree to follow the rules of the tournament, the instructions of referees and staff, and the safety
@@ -152,34 +153,34 @@ permalink: terms.html
       whether medical coverage or a waiver is required.]</strong>
     </p>
 
-    <h2 id="media">7. Photography and media</h2>
+    <h2 id="media" data-koa-reveal>7. Photography and media</h2>
     <p>
       <strong>[KOA to confirm]</strong> — KOA intends to photograph and record the event for communication
       and promotional purposes. The final policy, including how participants (or the guardians of minors)
       can opt out, must be approved before publication.
     </p>
 
-    <h2 id="ip">8. Intellectual property</h2>
+    <h2 id="ip" data-koa-reveal>8. Intellectual property</h2>
     <p>
       The XHOCK and KOA names, logos, photographs, videos and page content are owned by KOA or used with
       permission. They may not be reproduced for commercial purposes without written authorisation.
     </p>
 
-    <h2 id="liability">9. Liability</h2>
+    <h2 id="liability" data-koa-reveal>9. Liability</h2>
     <p>
       To the maximum extent permitted by applicable law, KOA is not liable for indirect or consequential
       losses, or for travel, accommodation or other costs incurred by participants beyond the price of the
       ticket. Nothing in these terms excludes liability that cannot legally be excluded.
     </p>
 
-    <h2 id="law">10. Governing law</h2>
+    <h2 id="law" data-koa-reveal>10. Governing law</h2>
     <p>
       <strong>[KOA to confirm]</strong> — these terms are intended to be governed by the laws of the United
       Mexican States and the courts of Quintana Roo, Mexico, without prejudice to mandatory consumer
       protections in the buyer's country of residence.
     </p>
 
-    <h2 id="contact">11. Contact</h2>
+    <h2 id="contact" data-koa-reveal>11. Contact</h2>
     <p>
       Questions about these terms, a purchase or a refund request:
       <a href="https://wa.me/{{ site.whatsappNumber }}?text=Hi%20KOA%2C%20I%20have%20a%20question%20about%20the%20XHOCK%20terms" target="_blank" rel="noreferrer">message KOA on WhatsApp</a>.
@@ -196,6 +197,7 @@ permalink: terms.html
     <nav data-koa-legal aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="index.html">XHOCK tickets</a></nav>
   </footer>
   <script src="assets/koa-shared/koa-footer.js" defer></script>
+  <script src="assets/koa-shared/koa-scroll.js" defer></script>
   <script type="module" src="assets/js/i18n.js"></script>
 </body>
 </html>

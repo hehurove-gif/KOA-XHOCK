@@ -27,6 +27,7 @@ permalink: tickets.html
   <link rel="preload" href="assets/fonts/Manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="stylesheet" href="assets/koa-shared/koa-footer.css" />
+  <link rel="stylesheet" href="assets/koa-shared/koa-scroll.css" />
 {% if event.isOpen %}
   <!-- Phone field enhancement. The page works without it: the input falls
        back to a plain tel field if the script is unavailable. Self-hosted. -->
@@ -75,7 +76,7 @@ permalink: tickets.html
 
       <aside class="ticket-summary" aria-label="Ticket summary">
         <p class="eyebrow">Tickets &amp; Registration</p>
-        <h1 class="ticket-summary__title">Your spot on the <span>ice</span> starts here.</h1>
+        <h1 class="ticket-summary__title" data-koa-reveal>Your spot on the <span>ice</span> starts here.</h1>
         <p class="ticket-summary__lead">
           One player ticket, four days of international hockey. Register on your own and XHOCK
           will place you on a team with players from Canada, the United States and Mexico.
@@ -124,7 +125,7 @@ permalink: tickets.html
         </p>
       </aside>
 
-      <section class="ticket-card" aria-labelledby="ticketFormTitle">
+      <section class="ticket-card" aria-labelledby="ticketFormTitle" data-koa-reveal>
         <div class="ticket-modal__head ticket-card__head">
           <div class="ticket-modal__head-text">
             <span class="ticket-modal__event">XHOCK International Hockey Tournament</span>
@@ -236,7 +237,7 @@ permalink: tickets.html
   </main>
 {% else %}
   <main class="ticket-main" id="ticket-form" tabindex="-1">
-    <div class="container ticket-closed">
+    <div class="container ticket-closed" data-koa-reveal>
       <p class="eyebrow">{{ event.name }}</p>
       <h1 class="ticket-summary__title">{{ event.noticeTitle | fill }}</h1>
       <p class="ticket-summary__lead">{{ event.noticeText | fill }}</p>

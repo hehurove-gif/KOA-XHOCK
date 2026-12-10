@@ -16,6 +16,7 @@ permalink: success.html
   <link rel="preload" href="assets/fonts/Manrope-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <link rel="stylesheet" href="assets/koa-shared/koa-footer.css" />
+  <link rel="stylesheet" href="assets/koa-shared/koa-scroll.css" />
 </head>
 <body class="ticket-page">
 {% include "noscript-analytics.njk" %}
@@ -33,7 +34,7 @@ permalink: success.html
   </header>
 
   <main class="ticket-main" id="main" tabindex="-1">
-    <div class="container ticket-closed">
+    <div class="container ticket-closed" data-koa-reveal>
       <p class="eyebrow">{{ event.name }}</p>
       <h1 class="ticket-summary__title">Thank you — your registration was received</h1>
       <p class="ticket-summary__lead">As soon as your payment is confirmed you will get an email with the details of your registration. If you chose a cash or bank-transfer method, the confirmation arrives once the payment is received.</p>
