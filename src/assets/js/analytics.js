@@ -112,7 +112,7 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Cookie preferences');
     box.innerHTML =
-      '<p>We use Google Analytics and the Meta Pixel to measure visits and ads. They only load if you accept. ' +
+      '<p>We use Google Analytics' + (META_PIXEL_ID ? ' and the Meta Pixel to measure visits and ads. They only load' : ' to measure visits. It only loads') + ' if you accept. ' +
       '<a href="privacy.html#storage">Privacy policy</a></p>' +
       '<div class="koa-consent__row"><button type="button" class="koa-consent__yes">Accept</button>' +
       '<button type="button" class="koa-consent__no">Reject</button></div>';
