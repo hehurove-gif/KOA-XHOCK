@@ -416,8 +416,8 @@ content:
   - name: developerUrl
     label: Enlace del crédito (opcional; vacío = solo texto)
     type: string
-  - name: gtmId
-    label: Google Tag Manager (ID)
+  - name: gaId
+    label: Google Analytics 4 (ID de medición)
     type: string
   - name: metaPixelId
     label: Meta Pixel (ID)
@@ -426,7 +426,7 @@ content:
     label: Cloudflare Turnstile (Site Key pública; vacío = sin captcha)
     type: string
   - name: analyticsConsent
-    label: Consentimiento de analítica (banner = pide permiso antes de cargar GTM/Pixel; auto = carga tras la primera interacción)
+    label: Consentimiento de analítica (banner = pide permiso antes de cargar Analytics/Pixel; auto = carga tras la primera interacción)
     type: select
     options:
       values: [banner, auto]

@@ -1,12 +1,11 @@
 /* ==========================================================================
    KOA XHOCK — deferred analytics loader
-   GTM and the Meta Pixel are injected only after the first real interaction
+   Google Analytics and the Meta Pixel are injected only after the first real interaction
    (or 5 s after load). This keeps them out of the critical path: on mobile
    they were responsible for most of the ~2.9 s of blocked main thread
    (QA-017 / QA-019).
 
-   The noscript fallbacks stay in index.html, so visitors without JavaScript
-   are still counted by both platforms.
+   The Meta Pixel noscript fallback stays in the HTML.
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,7 +13,7 @@
   // Los IDs vienen del HTML (src/_data/cms/site.json) para que no haya que tocar código.
   var tag = document.currentScript || {};
   var data = tag.dataset || {};
-  var GTM_ID = data.gtm || '';
+  var GA_ID = data.ga || '';
   var META_PIXEL_ID = data.pixel || '';
   var loaded = false;
 
@@ -35,12 +34,14 @@
     window.fbq('track', 'PageView');
   }
 
-  function loadGtm() {
+  function loadGa() {
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
     var script = document.createElement('script');
     script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(script);
   }
 
@@ -57,7 +58,7 @@
   function load() {
     if (loaded) return;
     loaded = true;
-    if (GTM_ID) loadGtm();
+    if (GA_ID) loadGa();
     if (META_PIXEL_ID) loadMetaPixel();
     events.forEach(function (name) {
       window.removeEventListener(name, load);
@@ -73,7 +74,7 @@
     window.setTimeout(load, 5000);
   }
 
-  // ---- Banner de consentimiento (modo "banner"): nada de GTM/Pixel hasta que el visitante acepte ----
+  // ---- Banner de consentimiento (modo "banner"): nada de Analytics/Pixel hasta que el visitante acepte ----
   function injectStyles() {
     if (document.getElementById('koa-consent-css')) return;
     var css = document.createElement('style');

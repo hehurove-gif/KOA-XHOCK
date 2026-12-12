@@ -1677,8 +1677,8 @@
       "es": "hasta por {n1} días, para poder atribuir un registro al anuncio que te trajo aunque regreses más tarde."
     },
     {
-      "en": "if you interact with the page, Google Tag Manager (including Google Analytics) and the Meta Pixel may set cookies and collect device, browser and interaction data.",
-      "es": "si interactúas con la página, Google Tag Manager (incluido Google Analytics) y Meta Pixel pueden colocar cookies y recopilar datos del dispositivo, el navegador y la interacción."
+      "en": "if you interact with the page, Google Analytics and the Meta Pixel may set cookies and collect device, browser and interaction data.",
+      "es": "si interactúas con la página, Google Analytics y Meta Pixel pueden colocar cookies y recopilar datos del dispositivo, el navegador y la interacción."
     },
     {
       "en": "in",
