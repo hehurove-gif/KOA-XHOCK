@@ -33,3 +33,12 @@ run_worker_first = ["/api/*", "/_v/*", "/", "/index.html", "/tickets", "/tickets
 # nunca en este archivo). Ver 02-despliegue/CHECKOUT_STRIPE_D1.md.
 [vars]
 TERMS_VERSION = "draft-2026-11"
+
+# Logs de Cloudflare (Workers → Observability).
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+persist = true
