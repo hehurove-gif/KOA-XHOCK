@@ -48,7 +48,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('dateISO', d => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter('pad2', n => String(n).padStart(2, '0'));
 
-  // JSON-LD del evento. Solo anuncia la oferta de boletos cuando la venta está abierta.
+  // JSON-LD del evento. La oferta lleva el precio que ya muestra la página; solo dice «InStock»
+  // con la venta abierta, y validFrom sale de salesOpensAt cuando el CMS la tenga. Cerrada: sin oferta.
   eleventyConfig.addFilter('eventJsonLd', (ev, st) => {
     const data = {
       '@context': 'https://schema.org',
@@ -66,17 +67,24 @@ export default function (eleventyConfig) {
         name: ev.venue,
         address: { '@type': 'PostalAddress', addressLocality: ev.city, addressRegion: ev.region, addressCountry: ev.country }
       },
+      performer: {
+        '@type': 'PerformingGroup',
+        name: 'International hockey teams from Canada, the United States and Mexico'
+      },
       organizer: { '@type': 'Organization', name: st.organizer, url: st.organizerUrl }
     };
-    if (ev.isOpen) {
+    if (!ev.isClosed) {
       data.offers = {
         '@type': 'Offer',
         url: new URL('tickets.html', st.url).href,
         price: String(ev.price),
         priceCurrency: ev.currency,
-        availability: 'https://schema.org/InStock',
         category: 'Player ticket'
       };
+      if (ev.isOpen) data.offers.availability = 'https://schema.org/InStock';
+      // Hora de Cancún (UTC-5, sin horario de verano).
+      const opens = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?$/.exec(String(ev.salesOpensAt ?? '').trim());
+      if (opens) data.offers.validFrom = `${opens[1]}T${opens[2] || '00:00'}:00-05:00`;
     }
     return JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
   });
