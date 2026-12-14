@@ -81,7 +81,9 @@ export default function (eleventyConfig) {
         priceCurrency: ev.currency,
         category: 'Player ticket'
       };
+      // Venta abierta = InStock. Antes de abrir: PreOrder (es verdad: se anuncia, aún no se vende).
       if (ev.isOpen) data.offers.availability = 'https://schema.org/InStock';
+      else if (ev.isSoon) data.offers.availability = 'https://schema.org/PreOrder';
       // Hora de Cancún (UTC-5, sin horario de verano).
       const opens = /^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?$/.exec(String(ev.salesOpensAt ?? '').trim());
       if (opens) data.offers.validFrom = `${opens[1]}T${opens[2] || '00:00'}:00-05:00`;

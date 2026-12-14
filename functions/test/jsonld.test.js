@@ -14,11 +14,11 @@ test('JSON-LD: declara performer en cualquier estado', () => {
   for (const s of ['open', 'soon', 'closed']) assert.ok(ld(estado(s)).performer.name);
 });
 
-test('JSON-LD: antes de la venta hay oferta con precio, sin disponibilidad inventada', () => {
+test('JSON-LD: antes de la venta hay oferta con precio y PreOrder, sin validFrom inventado', () => {
   const { offers } = ld({ ...estado('soon'), salesOpensAt: '' });
   assert.equal(offers.price, String(event.price));
   assert.equal(offers.priceCurrency, event.currency);
-  assert.equal(offers.availability, undefined);
+  assert.equal(offers.availability, 'https://schema.org/PreOrder');
   assert.equal(offers.validFrom, undefined);
 });
 
