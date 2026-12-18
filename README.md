@@ -1,12 +1,14 @@
-# KOA · XHOCK — QA y sitio corregido (octubre 2026)
+# KOA · XHOCK — sitio de boletos y QA
 
-## Conectar koa-hub.com/Xhock
+Sitio de KOA XHOCK generado con Eleventy y desplegado como Cloudflare Worker con assets estáticos y endpoints de API. El repositorio también contiene el CMS de Pages, pruebas automatizadas, evidencia de QA y guías de despliegue.
 
-El código ya atiende `/Xhock/`. Para conectarlo, descomenta `routes` en `wrangler.toml`, haz commit y push. La URL pública configurada es `https://koa-hub.com/Xhock/`; si existe la variable `PUBLIC_BASE_URL` en el panel, debe tener ese mismo valor. Antes de abrir la venta, completa la base D1 y Stripe (`02-despliegue/CHECKOUT_STRIPE_D1.md`). La carpeta `workers/tickets-proxy/` era para `/tickets` y no se usa con esta ruta.
+**Estado actual:** el código de la web y del Worker está en el repositorio, pero la venta real requiere aprovisionar D1, completar la configuración de Stripe y revisar los pendientes legales descritos abajo. El bloque de D1 en `wrangler.toml` sigue comentado hasta tener un `database_id` real.
 
-Este paquete contiene la auditoría de `https://koa-hub.com/tickets/`, el sitio
-corregido listo para desplegar, la evidencia de las pruebas y la guía de
-despliegue.
+## Conectar `koa-hub.com/Xhock`
+
+Las rutas de `koa-hub.com/Xhock*` y `koa-hub.com/xhock*` ya están activas en `wrangler.toml`; no hay que descomentarlas. Antes de habilitar una venta, crea la base D1, configura su ID y aplica las migraciones, y carga los secretos de Stripe en Cloudflare como Secrets. Consulta `02-despliegue/CHECKOUT_STRIPE_D1.md` y `02-despliegue/CHECKLIST_DESPLIEGUE.md`.
+
+La configuración actual también activa logs, trazas e Issues de Cloudflare y oculta los parámetros de consulta en observability.
 
 ---
 
